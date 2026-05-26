@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Marchel </title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Poppins', sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#0b1120;
+      color:white;
+      overflow-x:hidden;
+    }
+
+    /* BACKGROUND */
+    body::before{
+      content:'';
+      position:fixed;
+      width:600px;
+      height:600px;
+      background:#2563eb;
+      filter:blur(180px);
+      top:-200px;
+      left:-200px;
+      opacity:0.4;
+      z-index:-1;
+    }
+
+    body::after{
+      content:'';
+      position:fixed;
+      width:500px;
+      height:500px;
+      background:#7c3aed;
+      filter:blur(180px);
+      bottom:-200px;
+      right:-150px;
+      opacity:0.4;
+      z-index:-1;
+    }
+
+    /* NAVBAR */
+    nav{
+      width:100%;
+      padding:20px 10%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      position:fixed;
+      top:0;
+      backdrop-filter:blur(10px);
+      background:rgba(15,23,42,0.4);
+      border-bottom:1px solid rgba(255,255,255,0.1);
+      z-index:1000;
+    }
+
+    nav h1{
+      font-size:24px;
+      color:#60a5fa;
+    }
+
+    nav ul{
+      display:flex;
+      gap:25px;
+      list-style:none;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:white;
+      transition:0.3s;
+    }
+
+    nav ul li a:hover{
+      color:#60a5fa;
+    }
+
+    /* HERO */
+    .hero{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:0 20px;
+    }
+
+    .hero-content{
+      max-width:800px;
+    }
+
+    .hero h2{
+      font-size:65px;
+      line-height:1.1;
+      margin-bottom:20px;
+    }
+
+    .hero h2 span{
+      color:#60a5fa;
+    }
+
+    .hero p{
+      font-size:18px;
+      color:#cbd5e1;
+      margin-bottom:35px;
+    }
+
+    .btn{
+      display:inline-block;
+      padding:14px 35px;
+      background:linear-gradient(135deg,#2563eb,#7c3aed);
+      border-radius:50px;
+      color:white;
+      text-decoration:none;
+      font-weight:600;
+      transition:0.3s;
+      box-shadow:0 0 20px rgba(96,165,250,0.4);
+    }
+
+    .btn:hover{
+      transform:scale(1.08);
+    }
+
+    /* SECTION */
+    section{
+      padding:100px 10%;
+    }
+
+    .title{
+      font-size:40px;
+      margin-bottom:50px;
+      text-align:center;
+      color:#60a5fa;
+    }
+
+    /* CARDS */
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.05);
+      border:1px solid rgba(255,255,255,0.1);
+      backdrop-filter:blur(15px);
+      border-radius:25px;
+      padding:30px;
+      transition:0.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .card::before{
+      content:'';
+      position:absolute;
+      width:120px;
+      height:120px;
+      background:#2563eb;
+      border-radius:50%;
+      top:-40px;
+      right:-40px;
+      opacity:0.2;
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+      box-shadow:0 15px 35px rgba(0,0,0,0.4);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      font-size:24px;
+      color:#93c5fd;
+    }
+
+    .card p,
+    .card li{
+      color:#dbeafe;
+    }
+
+    .card ul{
+      padding-left:20px;
+    }
+
+    .social-links{
+      display:flex;
+      gap:15px;
+      flex-wrap:wrap;
+      margin-top:15px;
+    }
+
+    .social-links a{
+      text-decoration:none;
+      color:white;
+      padding:12px 20px;
+      border-radius:12px;
+      background:rgba(255,255,255,0.08);
+      transition:0.3s;
+      border:1px solid rgba(255,255,255,0.1);
+    }
+
+    .social-links a:hover{
+      background:#2563eb;
+      transform:translateY(-5px);
+    }
+
+    /* FOOTER */
+    footer{
+      text-align:center;
+      padding:30px;
+      border-top:1px solid rgba(255,255,255,0.1);
+      color:#94a3b8;
+      background:rgba(255,255,255,0.03);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width:768px){
+
+      nav{
+        padding:20px;
+      }
+
+      nav ul{
+        gap:15px;
+      }
+
+      .hero h2{
+        font-size:45px;
+      }
+
+      .title{
+        font-size:32px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <h1>Marchel</h1>
+
+    <ul>
+      <li><a href="#about">Biodata</a></li>
+      <li><a href="#aboutme">About Me</a></li>
+      <li><a href="#game">Game</a></li>
+      <li><a href="#school">Sekolah</a></li>
+      <li><a href="#hobby">Hobi</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-content">
+      <h2> <span>Marchel</span></h2>
+
+      <p>
+        – entah siapa yang jadi pilihanya, aku tetap di sini mengaguminya –
+      </p>
+
+      <a href="#about" class="btn">Lihat Profil</a>
+    </div>
+  </section>
+
+  <!-- BIODATA -->
+  <section id="about">
+    <h2 class="title"> Biodata</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Nama</h3>
+        <p>Marchel Ramadhan Putra Anugrah</p>
+      </div>
+
+      <div class="card">
+        <h3>Status</h3>
+        <p>Pelajar</p>
+      </div>
+
+      <div class="card">
+        <h3>Kepribadian</h3>
+        <p>Suka mencoba hal baru.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT ME -->
+  <section id="aboutme">
+    <h2 class="title"> About Me</h2>
+
+    <div class="card">
+      <p> <b>Marchel Ramadhan Putra Anugrah</b>.
+        Saya seorang pelajar yang suka mencintai orang yang tidak mencintai saya —_–
+      </p>
+
+      <br>
+
+      <p>
+        Saya suka belajar HTML & CSS untuk buat website ketika gabut 
+      </p>
+
+      <br>
+
+      <p>
+        Selain coding, saya juga suka bermain game,
+        saya juga suka joging
+      </p>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game">
+    <h2 class="title"> Game Favorit</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Mobile Legends</h3>
+        <p>Game MOBA game bikin darah tinggi.</p>
+      </div>
+
+      <div class="card">
+        <h3>Minecraft</h3>
+        <p>Game kotak kotak tapi Best.</p>
+      </div>
+
+      <div class="card">
+        <h3>FreeFire</h3>
+        <p>Game burik 8 BIT gak ada pintu.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- SEKOLAH <--> </-->  <section id="school">
+    <h2 class="title"> Sekolah</h2>
+
+    <div class="card">
+      <p>
+        Saya adalah seorang pelajar yang bersekolah di SMP N 12 Yogyakarta.
+      </p>
+    </div>
+  </section>
+
+  <!-- HOBI -->
+  <section id="hobby">
+    <h2 class="title"> Hobi</h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>coding</h3>
+        <p>Membuat website dan Aplikasi</p>
+      </div>
+
+      <div class="card">
+        <h3>Bermain Game</h3>
+        <p>Mengisi waktu luang.</p>
+      </div>
+
+      <div class="card">
+        <h3>Belajar Teknologi</h3>
+        <p>Mencari hal baru di dunia cyber.</p>
+      </div>
+
+    </div>
+  </section>
+
+
+      <!-- KATA-KATA BERKELAS -->
+      <div style="
+        margin-top:40px;
+        padding-top:25px;
+        border-top:1px solid rgba(255,255,255,0.1);
+        text-align:center;
+      ">
+
+        <p style="
+          font-size:20px;
+          line-height:1.9;
+          color:#e2e8f0;
+          font-weight:300;
+        ">
+          ~ Kamu boleh mencintai dia, tapi biarkan dia mencintai pilihanya ~
+        </p>
+
+        <br>
+
+        <p style="
+          color:#60a5fa;
+          letter-spacing:3px;
+          font-size:14px;
+        ">
+              —  SLAXX.EXE  —
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+     By Marchel Ramadhan Putra Anugrah | Xploit
+  </footer>
+
+</body>
+</html>
